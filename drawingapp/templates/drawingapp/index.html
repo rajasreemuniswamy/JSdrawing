@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Drawing Application</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        canvas {
+            background-color: white;
+            border: 2px solid black;
+            cursor: crosshair;
+        }
+
+        select, button {
+            padding: 8px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>JavaScript Drawing Application</h2>
+
+    <label>Select Shape:</label>
+
+    <select id="shape">
+        <option value="line">Line</option>
+        <option value="rectangle">Rectangle</option>
+        <option value="circle">Circle</option>
+    </select>
+
+    <button onclick="clearCanvas()">Clear Canvas</button>
+
+    <br><br>
+
+    <canvas id="drawingCanvas" width="600" height="400">
+    </canvas>
+
+    <script>
+        const canvas = document.getElementById("drawingCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let startX, startY;
+        let isDrawing = false;
+
+        canvas.addEventListener("mousedown", function(event) {
+            startX = event.offsetX;
+            startY = event.offsetY;
+
+            isDrawing = true;
+        });
+
+        canvas.addEventListener("mouseup", function(event) {
+            if (!isDrawing) {
+                return;
+            }
+
+            let endX = event.offsetX;
+            let endY = event.offsetY;
+
+            let selectedShape =
+                document.getElementById("shape").value;
+
+            ctx.beginPath();
+
+            if (selectedShape === "line") {
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+            }
+
+            else if (selectedShape === "rectangle") {
+                ctx.strokeRect(
+                    startX,
+                    startY,
+                    endX - startX,
+                    endY - startY
+                );
+            }
+
+            else if (selectedShape === "circle") {
+                let radius = Math.sqrt(
+                    Math.pow(endX - startX, 2) +
+                    Math.pow(endY - startY, 2)
+                );
+
+                ctx.arc(
+                    startX,
+                    startY,
+                    radius,
+                    0,
+                    2 * Math.PI
+                );
+
+                ctx.stroke();
+            }
+
+            isDrawing = false;
+        });
+
+        function clearCanvas() {
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+        }
+    </script>
+
+</body>
+</html>
